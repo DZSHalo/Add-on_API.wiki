@@ -1,0 +1,15 @@
+== Console API ==
+
+Very simple integration for ability to retrieved the output from console and send to another location plus possibility of more features for expansion if needed.
+
+'''NOTICE #1: This is currently in draft for development of H-Ext 0.4.0.'''
+
+'''NOTICE #2: This is subject to change at ANY time until it is fully feature.'''
+
+<source lang="cpp">
+extern "C" __declspec(dllexport) bool EXTHookConsole() {
+	return true;
+}
+extern "C" __declspec(dllexport) void EXTOnConsoleOutput(wchar_t outputData[]) {
+}
+</source>
