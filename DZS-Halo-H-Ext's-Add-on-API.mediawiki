@@ -1,0 +1,39 @@
+Ever since the beginning of the Add-on API, the following 4 standard requirement for initializing a plugin.
+
+'''NOTICE: This is updated for Add-on API 3.0.'''
+<source lang="cpp">
+#include "..\Add-on API\include\Add-on API.h" // This is needed to start initialize using Add-on API for H-Ext to load the plugin.
+addon::addonInfo eaoInfo = { L"Your Plugin Name", //Plugin Name
+			L"1.0.0.0", //Version
+			L"Author", //Your name
+			L"Simple description of what it does.", //Description
+			L"Config folder", //Preferred configuration folder to be used for this plugin. (For CiniFile usage)
+			NULL, //Sector1 (Sector 1-5 is used for import the commands level from commands.ini
+			NULL, //Sector2
+			NULL, //Sector3
+			NULL, //Sector4
+			NULL};//Sector5
+extern "C" __declspec(dllexport) addonInfo EXTOnPluginInfo() {
+	return &eaoInfo;
+}
+
+extern "C" __declspec(dllexport) toggle EXTOnEAOLoad() {
+	// do whatever you need to initialize your plugin such as load settings, start functions need to check up, etc.
+	// Including the commands to be append with our command listener system.
+	return EAOCONTINUE; // Acceptable EAOCONTINUE | EAOONETIMEUPDATE | EAOFAIL
+}
+
+extern "C" __declspec(dllexport) void EXTOnEAOUnload() {
+	// do whatever you need to stop your plugin such as save settings, end functions need to check up, etc.
+	// Including to remove all of command from our command listener system. (May subject to change for self remove commands.)
+}
+</source>
+'''May subject to change in order to make standard compatible cross-C language support. Specially for C# and some other languages.'''
+
+Have questions? Please use the [[FAQ|Add-on API FAQ]] page before contacting us.
+
+For complete list of events from native Halo, please go to [[Events|events section]].
+
+For complete list of Database API functions needed, please go to [[Database API|Database API section]].
+
+For complete list of Console API functions needed, please go to [[Console API|Console API section]].
