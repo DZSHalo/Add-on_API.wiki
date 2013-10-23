@@ -2,6 +2,7 @@
 Native events coming from Halo Server. (Yes, including from client's host as well.)
 
 '''NOTICE 1: Everything here are absolutely optional.'''
+
 '''NOTICE 2: This is updated for Add-on API 3.0.'''
 <source lang="cpp">
 extern "C" __declspec(dllexport) toggle EXTOnPlayerJoinEvent(Player::PlayerInfo plI) {
