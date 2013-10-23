@@ -1,3 +1,4 @@
+== Native Events ==
 Native events coming from Halo Server. (Yes, including from client's host as well.)
 
 '''NOTICE 1: Everything here are absolutely optional.'''
