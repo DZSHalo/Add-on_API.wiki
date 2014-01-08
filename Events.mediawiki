@@ -3,18 +3,18 @@ Native events coming from Halo Server. (Yes, including from client's host as wel
 
 '''NOTICE 1: Everything here are absolutely optional.'''
 
-'''NOTICE 2: This is updated for Add-on API 3.0.'''
+'''NOTICE 2: This is updated for Add-on API ''3.1'' . Plus 2 additional hooks (2 more is on the way before 0.5.1.2 is release) for 0.5.1.2 and higher.'''
 <source lang="cpp">
-extern "C" __declspec(dllexport) toggle EXTOnPlayerJoinEvent(Player::PlayerInfo plI) {
+extern "C" __declspec(dllexport) toggle EXTOnPlayerJoinEvent(IPlayer::PlayerInfo plI) {
 	return EAOCONTINUE;  // Acceptable EAOCONTINUE | EAOOVERRIDE
 }
-extern "C" __declspec(dllexport) toggle EXTOnPlayerQuitEvent(Player::PlayerInfo plI) {
+extern "C" __declspec(dllexport) toggle EXTOnPlayerQuitEvent(IPlayer::PlayerInfo plI) {
 	return EAOCONTINUE;  // Acceptable EAOCONTINUE | EAOOVERRIDE
 }
-extern "C" __declspec(dllexport) void EXTOnPlayerDeath(Player::PlayerInfo killer, Player::PlayerInfo victim, int mode, bool* showMessage) {
+extern "C" __declspec(dllexport) void EXTOnPlayerDeath(IPlayer::PlayerInfo killer, IPlayer::PlayerInfo victim, int mode, bool* showMessage) {
 	// Use showMessage boolean to false if do not want to output the default death message. (You can use a customize messages here.)
 }
-extern "C" __declspec(dllexport) bool EXTOnPlayerChangeTeamAttempt(Player::PlayerInfo plI, int team) {
+extern "C" __declspec(dllexport) bool EXTOnPlayerChangeTeamAttempt(IPlayer::PlayerInfo plI, int team) {
 	return true;   // return true if permit to change team, return false to deny change team.
 }
 extern "C" __declspec(dllexport) int EXTOnPlayerJoinDefault(MachineHeader* mH, int current_team) {
@@ -27,6 +27,7 @@ extern "C" __declspec(dllexport) int EXTOnPlayerJoinDefault(MachineHeader* mH, i
 	 */
 }
 extern "C" __declspec(dllexport) void EXTOnNewGame(wchar_t* map) {
+	 //Will be removed in 0.6.0 and later
 }
 extern "C" __declspec(dllexport) void EXTOnEndGame(int mode) {
 	/* mode is only output 0, 1, and 2.
@@ -39,42 +40,42 @@ extern "C" __declspec(dllexport) void EXTOnServerIdle(void) {
 	// No map to run and cause the server to be idled.
 }
 	// NOTICE: May subject to change. We haven't fully test this with other interfaces than weapons. Vehicles are called in different event.
-extern "C" __declspec(dllexport) bool EXTOnObjectInteraction(Player::PlayerInfo plI, ident obj_id, ObjectS* obj_struct, Object::hTagHeader* hTag) {
+extern "C" __declspec(dllexport) bool EXTOnObjectInteraction(IPlayer::PlayerInfo plI, ident obj_id, ObjectS* obj_struct, IObject::hTagHeader* hTag) {
 	return true;   // return true if permit to interact, return false to deny interact.
 }
-extern "C" __declspec(dllexport) void EXTOnWeaponAssignmentDefault(Player::PlayerInfo plI, ident owner_obj_id, Object::objInfo* cur_weap_id, DWORD order, ident& new_weap_id) {
+extern "C" __declspec(dllexport) void EXTOnWeaponAssignmentDefault(IPlayer::PlayerInfo plI, ident owner_obj_id, IObject::objInfo* cur_weap_id, DWORD order, ident& new_weap_id) {
 	//Only contains 2 available to equipped by gametype's generic weapons. Check for new_weap_id is -1 before you can change the weapon.
 	return -1;
 }
 	// NOTICE: This is called AFTER EXTOnWeaponAssignmentDefault.
-extern "C" __declspec(dllexport) void EXTOnWeaponAssignmentCustom(Player::PlayerInfo plI, ident owner_obj_id, ident* cur_weap_id, DWORD order, ident new_weap_id) {
+extern "C" __declspec(dllexport) void EXTOnWeaponAssignmentCustom(IPlayer::PlayerInfo plI, ident owner_obj_id, ident* cur_weap_id, DWORD order, ident new_weap_id) {
 	//Only contains 4 available to equipped by gametype's custom weapons. Check for new_weap_id is -1 before you can change the weapon.
 	return -1;
 }
-extern "C" __declspec(dllexport) bool EXTOnPlayerScoreCTF(Player::PlayerInfo plI, bool isGameObject) {
+extern "C" __declspec(dllexport) bool EXTOnPlayerScoreCTF(IPlayer::PlayerInfo plI, bool isGameObject) {
 	return true;   // return true to allow score the flag, return false to deny score the flag. (Useful when check with isGameObject to check if the flag really is for the "CTF" usage.)
 
 }
-extern "C" __declspec(dllexport) bool EXTOnPlayerDropObject(Player::PlayerInfo plI, ident owner_obj_id, BipedS* pl_Biped) {
+extern "C" __declspec(dllexport) bool EXTOnPlayerDropObject(IPlayer::PlayerInfo plI, ident owner_obj_id, BipedS* pl_Biped) {
 	return true;   // return true to allow player drop an object, return false to enforce player keep it. (NOTICE: returning false is sync with the clients.)
 }
-extern "C" __declspec(dllexport) void EXTOnPlayerSpawn(Player::PlayerInfo plI, ident owner_obj_id, BipedS* pl_Biped) {
+extern "C" __declspec(dllexport) void EXTOnPlayerSpawn(IPlayer::PlayerInfo plI, ident owner_obj_id, BipedS* pl_Biped) {
 	// For player's join and after death.
 }
 	// May subject to change for better name.
-extern "C" __declspec(dllexport) bool EXTOnVehicleUserEntry(Player::PlayerInfo plI, bool forceEntry) {
+extern "C" __declspec(dllexport) bool EXTOnVehicleUserEntry(IPlayer::PlayerInfo plI, bool forceEntry) {
 	return true;   // return true to allow enter the vehicle, return false to prevent enter the vehicle.
 	// if forceEntry is true, cannot prevent player to enter the vehicle.
 }
 	// May subject to change for better name.
-extern "C" __declspec(dllexport) bool EXTOnPlayerVehicleEject(Player::PlayerInfo plI, bool forceEject) {
+extern "C" __declspec(dllexport) bool EXTOnPlayerVehicleEject(IPlayer::PlayerInfo plI, bool forceEject) {
 	return true;   // return true to allow enter the vehicle, return false to prevent leave the vehicle.
 	// if forceEject is true, cannot prevent player to leave the vehicle.
 }
-extern "C" __declspec(dllexport) bool EXTOnPlayerSpawnColor(Player::PlayerInfo plI, bool isTeamPlay) {
+extern "C" __declspec(dllexport) bool EXTOnPlayerSpawnColor(IPlayer::PlayerInfo plI, bool isTeamPlay) {
 	return true;   // return true to use default color, return false to use custom color.
 }
-extern "C" __declspec(dllexport) toggle EXTOnPlayerValidateConnect(Player::PlayerExtended plEx, MachineHeader mH, banCheckStruct banCheckPlayer, bool isBanned, toggle svPass, toggle isForceReject) {
+extern "C" __declspec(dllexport) toggle EXTOnPlayerValidateConnect(IPlayer::PlayerExtended plEx, MachineHeader mH, banCheckStruct banCheckPlayer, bool isBanned, toggle svPass, toggle isForceReject) {
 	return 0;   // Acceptable values below. NOTICE: if isForceReject is 0, you can change the return. If it is other than 0, you cannot change the return.
 	//if  0 = default (follow by halo's default method)
 	//if  1 = is banned (denied)
@@ -87,17 +88,23 @@ extern "C" __declspec(dllexport) toggle EXTOnPlayerValidateConnect(Player::Playe
 }
 extern "C" __declspec(dllexport) bool EXTOnWeaponReload(ObjectS *, bool allowReload) {
 	return true; //Return true if allow to reload. Return false if deny to reload; (NOTICE: This also affect the vehicle's weaponary too.)
+}
+extern "C" __declspec(dllexport) void EXTOnKillMultiplier(IPlayer::PlayerInfo killer, DWORD multiplier) {
 	
 }
-extern "C" __declspec(dllexport) void EXTOnKillMultiplier(Player::PlayerInfo killer, DWORD multiplier) {
-	
-}
-extern "C" __declspec(dllexport) bool EXTOnObjectDamageLookupProcess(Object::objDamageInfo& damageInfo, ident& obj_recv, bool& allowDamage, bool isManaged) {
+extern "C" __declspec(dllexport) bool EXTOnObjectDamageLookupProcess(IObject::objDamageInfo& damageInfo, ident& obj_recv, bool& allowDamage, bool isManaged) {
 	return true;   // Return true if not managed. Return false if managed. (NOTICE: watch for isManaged value if state as true.)
 }
-extern "C" __declspec(dllexport) bool EXTOnObjectDamageApplyProcess(const Object::objDamageInfo& damageInfo, ident& obj_recv, Object::objHitInfo& hitInfo, bool& allowDamage, bool isManaged) {
+extern "C" __declspec(dllexport) bool EXTOnObjectDamageApplyProcess(const IObject::objDamageInfo& damageInfo, ident& obj_recv, IObject::objHitInfo& hitInfo, bool& allowDamage, bool isManaged) {
 	return true;   // Return true if not managed. Return false if managed. (NOTICE: watch for isManaged value if state as true.)
-	
+}
+//New hook for 0.5.1.2
+extern "C" __declspec(dllexport) void EXTOnMapLoad(ident mapTag, const wchar_t mapName[32]) {
+	// Will be replacement of EXTOnNewGame.
+}
+//New hook for 0.5.1.2
+extern "C" __declspec(dllexport) bool EXTOnVehicleAIEntry(ident bipedTag, ident vehicleTag, WORD seatNum, toggle isManaged) {
+	return -1;   // Return -1 if not managed. Return 0 to force not permit enter the vehicle. Return 1 to force permit enter the vehicle. (NOTICE: Watch for isManaged if state other than -1)
 }
 </source>
 
