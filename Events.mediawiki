@@ -106,6 +106,14 @@ extern "C" __declspec(dllexport) void EXTOnMapLoad(ident mapTag, const wchar_t m
 extern "C" __declspec(dllexport) bool EXTOnVehicleAIEntry(ident bipedTag, ident vehicleTag, WORD seatNum, toggle isManaged) {
 	return -1;   // Return -1 if not managed. Return 0 to force not permit enter the vehicle. Return 1 to force permit enter the vehicle. (NOTICE: Watch for isManaged if state other than -1)
 }
+//New hook for 0.5.1.2
+extern "C" __declspec(dllexport) bool EXTOnEquipmentDropCurrent(IPlayer::PlayerInfo plI, ident bipedTag, BipedS* biped, ident equipmentTag, WeaponS* equipmentTag, toggle isManaged) {
+	return -1;   // Return -1 if not managed. Return 0 to force delete equipment. Return 1 to force drop equipment. (NOTICE: Watch for isManaged if state other than -1)
+}
+//New hook for 0.5.1.2
+extern "C" __declspec(dllexport) bool EXTOnServerStatus(int execId, toggle isManaged) {
+	return -1;   // Return -1 if not managed. Return 0 to force not to show status message. Return 1 to force show status message. (NOTICE: Watch for isManaged if state other than -1)
+}
 </source>
 
 == H-Ext Events ==
