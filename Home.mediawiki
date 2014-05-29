@@ -1,10 +1,25 @@
 == DZS Halo H Ext's Add on API ==
 Ever since the beginning of the Add-on API, the following 4 standard requirement for initializing a plugin.
 
-'''NOTICE: This is updated for Add-on API 3.0.'''
-<source lang="cpp">
+'''NOTICE: This is updated for Add-on API 3.1.1.'''
+<pre>
+/*
+ * Use any of these defined in order to use the class(es) for your plugin to function properly.
+ * ============================================================================================
+#define EXT_ICINIFILE
+#define EXT_IDATABASE
+#define EXT_IOBJECT
+#define EXT_IEXTERNAL
+#define EXT_IHALOENGINE
+#define EXT_IOBJECT
+#define EXT_IPLAYER
+#define EXT_ICOMMAND
+#define EXT_ITIMER
+#define EXT_IADMIN
+ * ============================================================================================
+ */
 #include "..\Add-on API\include\Add-on API.h" // This is needed to start initialize using Add-on API for H-Ext to load the plugin.
-addon::addonInfo eaoInfo = { L"Your Plugin Name", //Plugin Name
+static addon::addonInfo eaoInfo = { L"Your Plugin Name", //Plugin Name
 			L"1.0.0.0", //Version
 			L"Author", //Your name
 			L"Simple description of what it does.", //Description
@@ -14,21 +29,19 @@ addon::addonInfo eaoInfo = { L"Your Plugin Name", //Plugin Name
 			NULL, //Sector3
 			NULL, //Sector4
 			NULL};//Sector5
-extern "C" __declspec(dllexport) addonInfo EXTOnPluginInfo() {
-	return &eaoInfo;
-}
+CNATIVE dllAPI addon::addonInfo* EXTPluginInfo = &eaoInfo;
 
-extern "C" __declspec(dllexport) toggle EXTOnEAOLoad() {
+CNATIVE dllAPI toggle EXTOnEAOLoad() {
 	// do whatever you need to initialize your plugin such as load settings, start functions need to check up, etc.
 	// Including the commands to be append with our command listener system.
 	return EAOCONTINUE; // Acceptable EAOCONTINUE | EAOONETIMEUPDATE | EAOFAIL
 }
 
-extern "C" __declspec(dllexport) void EXTOnEAOUnload() {
+CNATIVE dllAPI void EXTOnEAOUnload() {
 	// do whatever you need to stop your plugin such as save settings, end functions need to check up, etc.
 	// Including to remove all of command from our command listener system. (May subject to change for self remove commands.)
 }
-</source>
+</pre>
 '''May subject to change in order to make standard compatible cross-C language support. Specially for C# and some other languages.'''
 
 Have questions? Please use the [[FAQ|Add-on API FAQ]] page before contacting us.
@@ -38,3 +51,5 @@ For complete list of events from native Halo, please go to [[Events|events secti
 For complete list of Database API functions needed, please go to [[Database API|Database API section]].
 
 For complete list of Console API functions needed, please go to [[Console API|Console API section]].
+
+For complete list of Timer API functions needed, please go to [[Timer API|Timer API section]].
