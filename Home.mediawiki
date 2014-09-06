@@ -23,7 +23,7 @@ static addon::addonInfo eaoInfo = { L"Your Plugin Name", //Plugin Name
 			L"1.0.0.0", //Version
 			L"Author", //Your name
 			L"Simple description of what it does.", //Description
-			L"Config folder", //Preferred configuration folder to be used for this plugin. (For CiniFile usage)
+			L"Config folder", //Preferred configuration folder to be used for this plugin. (For ICIniFile class usage)
 			NULL, //Sector1 (Sector 1-5 is used for import the commands level from commands.ini
 			NULL, //Sector2
 			NULL, //Sector3
