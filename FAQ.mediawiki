@@ -37,6 +37,6 @@
 '''A:''' Depending on the command that has registered with the command system. Some would allow to be overriden, some wouldn't permit. However, only one overriden command is permitted per command.
 
 == Q: I want to make an Add-on other than C/C++ language, is this possible? ==
-'''A:''' We are working on this at the moment. GameSpy took us a surprised of ending the lobby list which didn't bother us at all. However a staff from Bungie, Sawnose, has released another Halo update (1.0.10) since last patch occur many years ago and provided a lobby for the Halo community to use. (Special thanks to btcc22's contribution of re-creating the GameSpy lobby and given to Bungie.)
+'''A:''' As of Add-on API v4.0 and newer, it is now supported for C, C++, D, C#, and Visual Basic languages. If any of supported languages is not one of your language you want to use. Please verify your language has ability to compile into Windows dll module. Otherwise it is not compatible.
 
 ''More Coming Soon...''
