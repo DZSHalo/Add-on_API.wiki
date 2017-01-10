@@ -37,6 +37,6 @@
 '''A:''' Depending on the command that has registered with the command system. Some would allow to be overriden, some wouldn't permit. However, only one overriden command is permitted per command.
 
 == Q: I want to make an Add-on other than C/C++ language, is this possible? ==
-'''A:''' As of Add-on API v4.0 and newer, it is now supported for C, C++, D, C#, and Visual Basic languages. If any of supported languages is not one of your language you want to use. Please verify your language has ability to compile into Windows dll module. Otherwise it is not compatible.
+'''A:''' As of Add-on API v4.0 and newer, it is now supported for C, C++, D, C#, and Visual Basic languages. If any of supported languages is not one of your language you want to use. Please verify your language has ability to compile into Windows dll module. Otherwise it is not compatible. If it, then please create a ticket or re-produce Add-on API in your language and make a pull request. (You must verify each API are fully functional before we can merge your pull request.)
 
 ''More Coming Soon...''
