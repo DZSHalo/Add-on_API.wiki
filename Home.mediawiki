@@ -1,6 +1,7 @@
-= !!We have been moved!! =
+= !! We have been moved !! =
 
 Latest documentation can be found [https://dzshalo.github.io/add-on%20api here].
+----
 
 == DZS Halo H Ext's Add on API ==
 Ever since the beginning of the Add-on API, the following 4 standard requirement for initializing a plugin.
